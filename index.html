@@ -15,11 +15,13 @@
         .btn-glow:hover { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
     </style>
 </head>
 <body class="bg-dark text-white">
 
-    <!-- Navegación -->
     <nav class="fixed w-full z-50 border-b border-white/10 bg-dark/80 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
             <div class="flex items-center gap-2">
@@ -36,9 +38,7 @@
         </div>
     </nav>
 
-    <!-- Landing Page -->
     <main id="landing-content">
-        <!-- Hero -->
         <section class="pt-40 pb-20 px-6 text-center">
             <div class="max-w-5xl mx-auto">
                 <div class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-emerald-400 uppercase bg-emerald-400/10 rounded-full border border-emerald-400/20">
@@ -48,75 +48,15 @@
                     Tu físico ideal, guiado por <span class="text-gradient">Inteligencia Artificial.</span>
                 </h1>
                 <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
-                    Analiza tus comidas con una foto, recibe planes de entrenamiento y resuelve dudas al instante. Todo personalizado y totalmente gratuito.
+                    Analiza tus comidas con una foto, recibe planes de entrenamiento y resuelve dudas al instante.
                 </p>
                 <button onclick="openApp()" class="bg-blue-600 px-10 py-5 rounded-2xl font-bold text-lg btn-glow transition">
                     Empezar mi Entrevista Gratis
                 </button>
             </div>
         </section>
-
-        <!-- Diferencias -->
-        <section id="diferencias" class="py-24 px-6 border-t border-white/5">
-            <div class="max-w-7xl mx-auto">
-                <h2 class="text-3xl font-bold mb-16 text-center">¿Qué nos hace <span class="text-blue-500">diferentes</span>?</h2>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="card-glass p-8 rounded-3xl">
-                        <div class="text-3xl mb-4">🍱</div>
-                        <h4 class="text-lg font-bold mb-3">Platos Combinados</h4>
-                        <p class="text-gray-400 text-sm">Nuestra IA sabe distinguir entre el arroz, el pollo y la ensalada en un mismo plato. Solo saca la foto y ella se encarga de todo.</p>
-                    </div>
-                    <div class="card-glass p-8 rounded-3xl">
-                        <div class="text-3xl mb-4">😴</div>
-                        <h4 class="text-lg font-bold mb-3">Entiende tu Vida</h4>
-                        <p class="text-gray-400 text-sm">Si has dormido poco o estás muy cansado, dínoslo. La IA adaptará tu entrenamiento para que sea efectivo sin agotarte de más.</p>
-                    </div>
-                    <div class="card-glass p-8 rounded-3xl">
-                        <div class="text-3xl mb-4">🏠</div>
-                        <h4 class="text-lg font-bold mb-3">Donde quieras</h4>
-                        <p class="text-gray-400 text-sm">¿Entrenas en casa o en el gimnasio? Nos adaptamos al material que tengas para que siempre puedas cumplir tu objetivo.</p>
-                    </div>
-                    <div class="card-glass p-8 rounded-3xl">
-                        <div class="text-3xl mb-4">🍔</div>
-                        <h4 class="text-lg font-bold mb-3">Cero Culpas</h4>
-                        <p class="text-gray-400 text-sm">Si te has saltado la dieta, no pasa nada. La IA te dirá cómo ajustar tus siguientes comidas para seguir en el camino correcto.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Capacidades Pro -->
-        <section id="capacidades" class="py-24 px-6 bg-white/[0.01]">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold mb-12 text-center text-gradient">Lo que puedes hacer hoy</h2>
-                <div class="space-y-6">
-                    <div class="flex items-start gap-4 p-6 card-glass rounded-2xl">
-                        <span class="text-blue-500 font-bold">01</span>
-                        <div>
-                            <h5 class="font-bold mb-1">Detección de Nutrientes</h5>
-                            <p class="text-gray-400 text-sm">Sube fotos de lo que comes y obtén un resumen de proteínas, grasas e hidratos para saber si vas bien.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4 p-6 card-glass rounded-2xl">
-                        <span class="text-blue-500 font-bold">02</span>
-                        <div>
-                            <h5 class="font-bold mb-1">Entrenador 24 Horas</h5>
-                            <p class="text-gray-400 text-sm">Pregunta sobre cualquier ejercicio, cómo mejorar tu técnica o qué rutina seguir según tu tiempo disponible.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4 p-6 card-glass rounded-2xl">
-                        <span class="text-blue-500 font-bold">03</span>
-                        <div>
-                            <h5 class="font-bold mb-1">Plan de Inicio Personalizado</h5>
-                            <p class="text-gray-400 text-sm">A través de nuestra entrevista inicial, creamos un perfil único para que cada consejo sea solo para ti.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <!-- App Interface -->
     <div id="app-interface" class="hidden fixed inset-0 z-[60] bg-dark flex flex-col">
         <header class="h-16 border-b border-white/10 flex items-center justify-between px-6 bg-dark/50">
             <div class="flex items-center gap-2">
@@ -126,46 +66,30 @@
             <button onclick="closeApp()" class="text-gray-400 hover:text-white bg-white/5 px-3 py-1 rounded-lg text-sm">Cerrar</button>
         </header>
 
-        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
-            <!-- Sidebar -->
-            <aside class="hidden md:block w-72 border-r border-white/10 p-6 space-y-8 bg-black/20">
-                <div>
-                    <h5 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Progreso</h5>
-                    <div id="profile-status" class="bg-blue-600/10 border border-blue-600/20 p-4 rounded-xl">
-                        <p class="text-blue-400 font-bold text-sm">Fase: Entrevista</p>
-                        <p class="text-[10px] text-blue-300/60 mt-1">Gratis para siempre</p>
-                    </div>
-                </div>
-                <div class="p-4 card-glass rounded-xl">
-                    <p class="text-xs text-gray-500 leading-relaxed italic">"El mejor momento para empezar fue ayer, el segundo mejor es ahora."</p>
-                </div>
-            </aside>
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar"></div>
 
-            <!-- Chat -->
-               <div class="flex-1 flex flex-col min-h-0">
-        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar"></div>
-
-        <div class="p-3 border-t border-white/10 bg-black/40">
-            <div class="flex items-center gap-2 w-full">
-                <label class="bg-white/10 p-3 rounded-xl flex-shrink-0 cursor-pointer">
-                    <input type="file" id="file-input" class="hidden" accept="image/*">
-                    📷
-                </label>
-                
-                <input type="text" id="chat-input" placeholder="Escribe..." 
-                       class="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-white text-sm focus:outline-none">
-                
-                <button onclick="sendMessage()" 
-                        class="bg-blue-600 px-4 py-3 rounded-xl font-bold text-xs uppercase flex-shrink-0 text-white shadow-lg">
-                    Env
-                </button>
+            <div class="p-3 border-t border-white/10 bg-black/40">
+                <div class="flex items-center gap-2 w-full max-w-4xl mx-auto">
+                    <label class="bg-white/10 p-3 rounded-xl flex-shrink-0 cursor-pointer hover:bg-white/20 transition">
+                        <input type="file" id="file-input" class="hidden" accept="image/*">
+                        📷
+                    </label>
+                    
+                    <input type="text" id="chat-input" placeholder="Escribe tu duda..." 
+                           class="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+                    
+                    <button onclick="sendMessage()" 
+                            class="bg-blue-600 px-6 py-3 rounded-xl font-bold text-xs uppercase flex-shrink-0 text-white shadow-lg active:scale-95 transition">
+                        Enviar
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-
-     <script>
-        // Configuración de la interfaz
+    <script>
+        // Control de interfaz
         function openApp() { 
             document.getElementById('app-interface').classList.remove('hidden'); 
             document.body.style.overflow = 'hidden'; 
@@ -175,26 +99,28 @@
             document.body.style.overflow = 'auto'; 
         }
 
-        // Función para mostrar mensajes en pantalla
+        // Añadir burbujas de chat
         function addMsg(text, role) {
             const container = document.getElementById('chat-messages');
             const div = document.createElement('div');
-            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} animate-fade`;
-            div.innerHTML = `<div class="max-w-[85%] p-4 rounded-2xl ${role === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'card-glass text-gray-200 rounded-tl-none shadow-sm'}"><p class="text-sm md:text-base whitespace-pre-wrap leading-relaxed">${text}</p></div>`;
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} animate-fade mb-2`;
+            div.innerHTML = `
+                <div class="max-w-[85%] p-4 rounded-2xl ${role === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'card-glass text-gray-200 rounded-tl-none shadow-sm'}">
+                    <p class="text-sm md:text-base whitespace-pre-wrap leading-relaxed">${text}</p>
+                </div>`;
             container.appendChild(div);
             container.scrollTop = container.scrollHeight;
             return div;
         }
 
-        // Mensaje de bienvenida al cargar
         window.onload = () => {
             addMsg("¡Hola! Soy NutriAI Pro, tu coach personal. ¿En qué puedo ayudarte hoy?", 'ai');
         };
 
-        // ESTA ES LA FUNCIÓN QUE CONECTA CON TU NETLIFY (Sustituye a sendMessage)
+        // Función principal de envío corregida
         async function sendMessage() {
             const input = document.getElementById('chat-input');
-            const text = input.value;
+            const text = input.value.trim();
             if (!text) return;
 
             addMsg(text, 'user');
@@ -202,28 +128,33 @@
             const loading = addMsg("NutriAI está pensando...", 'ai');
 
             try {
-                // Llamamos a tu función segura en Netlify
-                                const res = await fetch("/.netlify/functions/preguntar", {
+                const res = await fetch("/.netlify/functions/preguntar", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" }, // AÑADE ESTA LÍNEA
+                    headers: { 
+                        "Content-Type": "application/json" 
+                    },
                     body: JSON.stringify({ pregunta: text }),
                 });
 
+                if (!res.ok) throw new Error("Error en el servidor de Netlify");
 
                 const data = await res.json();
                 
-                if (data.respuesta) {
+                if (data && data.respuesta) {
                     loading.querySelector('p').innerText = data.respuesta;
                 } else {
-                    loading.querySelector('p').innerText = "Lo siento, ha habido un error en la respuesta.";
+                    loading.querySelector('p').innerText = "Lo siento, la IA no devolvió una respuesta válida.";
                 }
             } catch (e) {
-                loading.querySelector('p').innerText = "Error de conexión con el servidor.";
-                console.error(e);
+                loading.querySelector('p').innerText = "⚠️ Error de conexión. Revisa los logs o la API Key.";
+                console.error("Error al enviar mensaje:", e);
             }
         }
+
+        // Evento para enviar con ENTER
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
     </script>
 </body>
 </html>
-
-
