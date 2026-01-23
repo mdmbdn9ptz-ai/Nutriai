@@ -203,10 +203,12 @@
 
             try {
                 // Llamamos a tu función segura en Netlify
-                const res = await fetch("/.netlify/functions/preguntar", {
+                                const res = await fetch("/.netlify/functions/preguntar", {
                     method: "POST",
+                    headers: { "Content-Type": "application/json" }, // AÑADE ESTA LÍNEA
                     body: JSON.stringify({ pregunta: text }),
                 });
+
 
                 const data = await res.json();
                 
