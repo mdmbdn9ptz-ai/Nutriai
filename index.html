@@ -236,6 +236,29 @@
             } catch (e) { loading.querySelector('p').innerText = "Error de conexión. Asegúrate de configurar la API Key."; }
         }
     </script>
-</body>
+</body><script>
+async function enviarMensaje() {
+  const input = document.getElementById("preguntaUsuario");
+  const resultado = document.getElementById("respuestaIA");
+  
+  if (!input.value) return alert("Escribe algo primero");
+
+  resultado.innerText = "NutriAI está pensando...";
+
+  try {
+    const res = await fetch("/.netlify/functions/preguntar", {
+      method: "POST",
+      body: JSON.stringify({ pregunta: input.value }),
+    });
+
+    const data = await res.json();
+    resultado.innerText = data.respuesta;
+  } catch (error) {
+    resultado.innerText = "Error al conectar con la IA. Revisa la consola.";
+    console.error(error);
+  }
+}
+</script>
+
 </html>
 
